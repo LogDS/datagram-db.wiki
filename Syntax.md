@@ -18,3 +18,8 @@ The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/ad3454
 
 
 The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/ad345401ae52d4a902028a502f25483394429fb7/doc/script2.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/scriptv2/script.g4) ANTLR4 grammar provides the full specification of this language.
+
+
+The most recent description of this scripting language acting as a MetaModel for GSM is described in our seminal paper:
+
+> G. Bergami, W. Zegadło. 2023. "[Towards a Generalised Semistructured Data Model and Query Language](https://dl.acm.org/doi/10.1145/3609429.3609433)" SIGWEB Newsl. 2023, Summer, Article 4 (Summer 2023), 22 pages.
