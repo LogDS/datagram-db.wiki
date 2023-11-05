@@ -10,6 +10,11 @@ Each graph grammar comes with a rule name (```OTHERS```) and is introduced by an
 
 [TODO]
 
+The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/ad345401ae52d4a902028a502f25483394429fb7/doc/simple_graph_grammar.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/graph_grammar/simple_graph_grammar.g4) ANTLR4 grammar provides the full specification of this language.
+
 # Script v2.0
 
 [TODO]
+
+
+The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/ad345401ae52d4a902028a502f25483394429fb7/doc/script2.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/scriptv2/script.g4) ANTLR4 grammar provides the full specification of this language.
