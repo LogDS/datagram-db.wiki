@@ -8,4 +8,8 @@ Each graph grammar comes with a rule name (```OTHERS```) and is introduced by an
 
 ![](https://github.com/datagram-db/gsm_gsql/blob/v2.0/doc/grammar_rule.svg)
 
+[TODO]
+
 # Script v2.0
+
+[TODO]
