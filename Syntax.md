@@ -62,14 +62,14 @@ The graph rewriting operations are optional and are introduced by a ↪ sign (``
 
 ## Full Grammar 
 
-The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/ad345401ae52d4a902028a502f25483394429fb7/doc/simple_graph_grammar.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/graph_grammar/simple_graph_grammar.g4) ANTLR4 grammar provides the full specification of this language.
+The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/d5dcccdcd26650ea898c94d067e5dbe638341fbf/doc/simple_graph_grammar.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/graph_grammar/simple_graph_grammar.g4) ANTLR4 grammar provides the full specification of this language.
 
 # Script v3.0
 
 [TODO]
 
 
-The complete [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/ad345401ae52d4a902028a502f25483394429fb7/doc/script2.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/scriptv2/script.g4) ANTLR4 grammar provides the full specification of this language.
+The complete [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/d5dcccdcd26650ea898c94d067e5dbe638341fbf/doc/script2.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/scriptv2/script.g4) ANTLR4 grammar provides the full specification of this language.
 
 
 The most recent description of this scripting language acting as a MetaModel for GSM is described in our seminal paper;
