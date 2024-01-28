@@ -66,14 +66,61 @@ The full [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/d5dccc
 
 # Script v3.0
 
-[TODO]
+The full syntax of multi-line Script allows the definition of distinct semicolon-separated statements, while the current implementation of DatagramDB relies on one single expression. Among the basic types, we allow decimals with exponent notation, as well as (un)signed integers and double-quoted strings. Booleans are either ```tt``` (true) or ```ff``` (false). ┬ represents Java's Object (the most abstract type available), while ┴ refers to the type of NULL. Named functions are declared as "lambdas" assigned to a variable, where lambdas can be defined as ```fun <varname> → <block>```. Line comments are introduced with ```#``` and block comments are à la C: ```/* ... */```.
 
-
-The complete [Syntax Diagram](https://rawcdn.githack.com/datagram-db/gsm_gsql/d5dcccdcd26650ea898c94d067e5dbe638341fbf/doc/script2.html) generated from [this](https://github.com/datagram-db/gsm_gsql/blob/v2.0/antlr4/scriptv2/script.g4) ANTLR4 grammar provides the full specification of this language.
-
-
-The most recent description of this scripting language acting as a MetaModel for GSM is described in our seminal paper;
+As this language does also support dependant types, type terms are also allowed in the syntax. Still, this feature is not a key component for this lanugage, but it is described in better detailed in the following pubblication:
 
 > G. Bergami, W. Zegadło. 2023. "[Towards a Generalised Semistructured Data Model and Query Language](https://dl.acm.org/doi/10.1145/3609429.3609433)" SIGWEB Newsl. 2023, Summer, Article 4 (Summer 2023), 22 pages.
 
 Still, the current syntax has been improved to easily be parsed with an LL(1) grammar, thus allowing a more efficient code analysis at run time. Therefore, the specific syntax from that paper was used in [this](https://github.com/datagram-db/datagram-db/releases/tag/v0.5), another version of our project.
+
+## Terms
+
+Among others, we also distinguish the following simple terms:
+
+* The cardinality of an object can be expressed using the vertical bars, ```| expr |```.
+* If we want to refer to an externally-declared variable having a free syntax being different from the one allowed by the current language (i.e., always in lowercase), we can refer to them by wrapping a string around the following type of parentheses: ```⦃ "expr" ⦄```.
+* We can interpret a specific string as a Script v3.0 code by wrapping the string or variable holding such string with the following parentheses: ```⦋ expr ⦌```
+* Tuples, i.e. key-value maps, are enclosed by ```⎨...⎬``` parentheses, each pair is comma separated, and each key should be always a double quoted string mapping to (↦) an arbitrary expression.
+* Arrays are defined by semicolon-separated lists of expressions enclosed by curly brackets.
+
+![](https://github.com/datagram-db/gsm_gsql/blob/v2.0/doc/script.g4_operand.svg)
+
+## Unary operators 
+
+We can observe the following unary operators:
+
+* Boolean Operators (Negation ```¬```)
+* Trigonometric functions (```sin```, ```cos```, ```tan```)
+* GSM operations over integers representing the object reference (label array ```ℓ```, value array ```𝜉```, list of all the outgoing nodes ```𝜑```)
+* Functional operations over lists (injection ```inj```, flattening of lists of lists: ```flat```) 
+* Object dereferencing (from integer references, ```J```).
+* Assertion for (meta)schema compliance (```assert```) 
+
+## Binary operators
+
+All binary operators are expressed in pre-fix notation, and are the following:
+
+* Mathematical operations (```+```, ```-```, ```÷```, modulo ```%```, multiplication ```·```, natural logarithm ```log```, exponentiation ```pow```)
+* Collection (append ```@```, map ```°```, filtering or selection ```σ``` or ```mod```, cross product ```⨯```)
+* String concatenation ```^```
+* Operations over booleans (and ```∧```, or ```∨```)
+* Comparison operators (```=```, ```≠```, ```≤```, ```≥```, ```>```, ```<```)
+* Returning the value on the right only if the condition on the left happens, ```⇒```
+* Obtaining the i-th element of an array or a specific field of an object: ```[ expr₁ expr₂ ]```
+* Selecting only the components for an object in the first argument as expressed in the second: ```⟦ expr₁ expr₂ ⟧```
+* Object containment ```∈```, i.e. whether the first object is contained in the second. 
+* Object removal ```γ```, i.e., removing the first object from the second.
+* Containment for an object ```term``` over a label ```expr```: ```𝜙```
+
+
+We also use the pre-fix notation for variable declaration (≝) and application (```.```), where the last also encompasses accessing objects, tuples, or arrays at specific locations.
+
+## Ternary operators 
+
+Ternary operators are expressed as binary operators, where the first two operands are wrapped by a ```cp``` pre-fix bogus operator. This includes:
+
+* If-then-else statements ```e```, where the condition and the else are the first two arguments in ```cp```.
+* Subtring, subarray, or sub-typle ```ς```, where the first argument is the collection, the second (and third) element refer to the begin and end index (exclusive) to consider.
+* Assignment ```⥆``` in the object in the first position given the specific location on the second argument, of the value specified in the third. 
+* Fold operations (right fold ```r```, left fold ```l```)
