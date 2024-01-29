@@ -1,3 +1,5 @@
+This page introduces the syntax for both the current state of our proposed GSM query language for patten matching and rewriting, and the associated script for testing properties at the data, and schema level, thus providing for metamodel capabilities.
+
 # Generalised Graph Grammars
 
 Each graph rule is semi-colon separated, where the last match shall not terminate with a semicolon. The grammar requires at least one graph rule (```centralmatch```)
