@@ -1,1 +1,1 @@
-Welcome to the gsm_gsql wiki!
+Welcome to the DatagramDB wiki!
