@@ -4,6 +4,17 @@
 
 ### Installing GCC-13 and G++-13
 
+You can first try whether you can install this via package manager:
+
+```bash
+sudo apt update
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install --reinstall gcc-13 g++-13 g++-13-multilib gcc-13-multilib
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 131 --slave /usr/bin/g++ g++ /usr/bin/g++-13 --slave /usr/bin/gcov gcov /usr/bin/gcov-13
+```
+
 If your system does not provide [GCC-13](https://gcc.gnu.org/gcc-13/) or any later version, then you can install it via [this](https://github.com/datagram-db/datagram-db/blob/v3.0/scripts/build-gcc.sh) script. This process might take some time.
 
 ### Installing CMake 3.30
@@ -20,9 +31,9 @@ sudo apt-get install libssl-dev
 wget https://github.com/Kitware/CMake/releases/download/v3.30.3/cmake-3.30.3.tar.gz
 tar -xf cmake-3.30.3.tar.gz
 cd cmake-3.30.3
-./bootstrap
+./bootstrap --parallel=$(nrpoc --all)
 make -j $(nrpoc --all)
-sudo make install
+sudo make install && cd .. && rm -rf cmake-3.30.3
 ```
 
 ### Installing Python3.10
