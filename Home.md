@@ -1,1 +1,3 @@
 Welcome to the DatagramDB wiki!
+
+* [Installation guide](https://github.com/datagram-db/datagram-db/wiki/Dependency-Install)
