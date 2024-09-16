@@ -1,11 +1,4 @@
-# Setup
 
-As the main project requires to have a C++ compiler supporting C++23, the user should consider havng g++13 installed.
-To run the C++ pipeline from python3, you can run the following command after cloning the full repository:
-
-```bash
-python3.10 -m pip install DatagramDB/
-```
 
 # Minimal Working Example (MWE)
 
