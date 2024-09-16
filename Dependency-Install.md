@@ -1,8 +1,6 @@
 # Getting Started
 
-Please observe that this guide mainly refers to Linux systems. 
-
-## Installing the dependencies
+## Linux
 
 ### Installing GCC-13 and G++-13
 
