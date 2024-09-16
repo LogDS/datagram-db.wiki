@@ -1,4 +1,4 @@
-# Getting Started
+# Dependency Installation
 
 ## Linux
 
@@ -67,4 +67,31 @@ sudo add-apt-repository ppa:deadsnakes/ppa
 sudo apt update
 sudo apt install python3.10 python3.10-venv python3.10-dev
 curl -sS https://bootstrap.pypa.io/get-pip.py | python3.10
+```
+
+# Compiling the source code
+
+## C++ Codebase
+
+The C++ codebase can be compiled with CMake as customary:
+
+```bash
+mkdir build
+cd build
+cmake ..
+make -j $(nrpoc --all)
+```
+
+## Python bindings
+
+If you want to install the Python bindings by automating the code cloning and compilation of only the PyDatagramDb package, then you can run the following command on the terminal:
+
+```bash
+python3.10 -m pip install -e "git+https://github.com/datagram-db/datagram-db.git#egg=PyDatagramDB&subdirectory=DatagramDB"
+```
+
+If, on the other hand, you already have your local copy on your computer and you have already recursively pulled all of the submodules, then you can run the following customary Python command
+
+```bash
+python3.10 pip install ./DatagramDB
 ```
