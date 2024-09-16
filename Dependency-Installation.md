@@ -84,6 +84,8 @@ make -j $(nrpoc --all)
 
 ## Python bindings
 
+As the main project requires to have a C++ compiler supporting C++23, the user should consider having g++13 installed as specified above.
+
 If you want to install the Python bindings by automating the code cloning and compilation of only the PyDatagramDb package, then you can run the following command on the terminal:
 
 ```bash
