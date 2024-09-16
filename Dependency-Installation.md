@@ -13,6 +13,26 @@ sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt update
 sudo apt install --reinstall gcc-13 g++-13 g++-13-multilib gcc-13-multilib
 sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 131 --slave /usr/bin/g++ g++ /usr/bin/g++-13 --slave /usr/bin/gcov gcov /usr/bin/gcov-13
+sudo rm /usr/bin/x86_64-linux-gnu-cpp  
+sudo rm /usr/bin/x86_64-linux-gnu-gcc     
+sudo rm /usr/bin/x86_64-linux-gnu-gcc-nm      
+sudo rm /usr/bin/x86_64-linux-gnu-gcov       
+sudo rm /usr/bin/x86_64-linux-gnu-gcov-tool
+sudo rm /usr/bin/x86_64-linux-gnu-g++  
+sudo rm /usr/bin/x86_64-linux-gnu-gcc-ar  
+sudo rm /usr/bin/x86_64-linux-gnu-gcc-ranlib  
+sudo rm /usr/bin/x86_64-linux-gnu-gcov-dump  
+sudo rm /usr/bin/x86_64-linux-gnu-lto-dump
+sudo ln -s /usr/bin/x86_64-linux-gnu-cpp-13  /usr/bin/x86_64-linux-gnu-cpp
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcc-13     /usr/bin/x86_64-linux-gnu-gcc
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcc-nm-13      /usr/bin/x86_64-linux-gnu-gcc-nm
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcov-13       /usr/bin/x86_64-linux-gnu-gcov
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcov-tool-13 /usr/bin/x86_64-linux-gnu-gcov-tool
+sudo ln -s /usr/bin/x86_64-linux-gnu-g++-13  /usr/bin/x86_64-linux-gnu-g++
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcc-ar-13  /usr/bin/x86_64-linux-gnu-gcc-ar
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcc-ranlib-13  /usr/bin/x86_64-linux-gnu-gcc-ranlib
+sudo ln -s /usr/bin/x86_64-linux-gnu-gcov-dump-13  /usr/bin/x86_64-linux-gnu-gcov-dump
+sudo ln -s /usr/bin/x86_64-linux-gnu-lto-dump-13 /usr/bin/x86_64-linux-gnu-lto-dump
 ```
 
 If your system does not provide [GCC-13](https://gcc.gnu.org/gcc-13/) or any later version, then you can install it via [this](https://github.com/datagram-db/datagram-db/blob/v3.0/scripts/build-gcc.sh) script. This process might take some time.
