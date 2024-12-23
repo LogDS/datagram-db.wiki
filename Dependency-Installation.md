@@ -1,4 +1,8 @@
-# Dependency Installation
+# Dependency Installation (v3.0) 
+
+> Coming Soon
+
+# Dependency Installation (v2.1 and LaSSI v1.0)
 
 ## Linux
 
